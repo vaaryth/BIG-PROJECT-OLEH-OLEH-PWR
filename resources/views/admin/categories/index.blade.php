@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'CRUD Kategori Oleh-Oleh')
+@section('title', 'Kategori Oleh-Oleh')
 
 @section('content')
 <div class="flex justify-between items-center mb-4">
-    <h1 class="text-xl font-bold">CRUD 1 — Kategori Oleh-Oleh</h1>
+    <h1 class="text-xl font-bold">Kategori Oleh-Oleh</h1>
     <a href="{{ route('admin.categories.create') }}" class="bg-amber-800 text-white px-4 py-2 rounded-lg text-sm">+ Tambah Kategori</a>
 </div>
 

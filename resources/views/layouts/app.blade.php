@@ -17,10 +17,10 @@
                 <a href="{{ route('shop.index') }}" class="hover:text-amber-200">Katalog Pembeli</a>
 
                 @auth
-                    <a href="{{ route('admin.categories.index') }}" class="hover:text-amber-200">CRUD Kategori</a>
-                    <a href="{{ route('admin.products.index') }}" class="hover:text-amber-200">CRUD Produk</a>
-                    <a href="{{ route('admin.customers.index') }}" class="hover:text-amber-200">CRUD Pelanggan</a>
-                    <a href="{{ route('admin.orders.index') }}" class="hover:text-amber-200">CRUD Pesanan</a>
+                    <a href="{{ route('admin.categories.index') }}" class="hover:text-amber-200">Kategori</a>
+                    <a href="{{ route('admin.products.index') }}" class="hover:text-amber-200">Produk</a>
+                    <a href="{{ route('admin.customers.index') }}" class="hover:text-amber-200">Pelanggan</a>
+                    <a href="{{ route('admin.orders.index') }}" class="hover:text-amber-200">Pesanan</a>
 
                     <form action="{{ route('logout') }}" method="POST" class="inline">
                         @csrf
