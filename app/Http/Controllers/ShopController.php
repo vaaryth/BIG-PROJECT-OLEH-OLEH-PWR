@@ -43,11 +43,11 @@ class ShopController extends Controller
     public function checkout(Request $request, Product $product)
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
+            'full_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
-            'phone' => ['required', 'string', 'max:30'],
+            'whatsapp_number' => ['required', 'string', 'max:30'],
             'city' => ['required', 'string', 'max:100'],
-            'address' => ['required', 'string'],
+            'shipping_address' => ['required', 'string'],
             'quantity' => ['required', 'integer', 'min:1', 'max:' . max(1, $product->stock)],
             'notes' => ['nullable', 'string'],
         ]);

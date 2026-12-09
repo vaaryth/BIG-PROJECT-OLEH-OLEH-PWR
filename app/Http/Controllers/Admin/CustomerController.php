@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+
 use App\Models\Customer;
 use Illuminate\Http\Request;
 
@@ -10,20 +11,18 @@ class CustomerController extends Controller
 {
     public function index(Request $request)
     {
-        $search = $request->input('search');
-
-        $customers = Customer::withCount('orders')
-            ->when($search, function ($query, $search) {
-                $query->where('name', 'like', "%{$search}%")
-                      ->orWhere('email', 'like', "%{$search}%")
-                      ->orWhere('phone', 'like', "%{$search}%")
-                      ->orWhere('city', 'like', "%{$search}%");
+        $q = trim((string) $request->query('q', ''));
+        $items = Customer::query()
+            ->when($q !== '', function ($query) use ($q) {
+                $query->where('full_name', 'like', "%{$q}%")
+                    ->orWhere('city', 'like', "%{$q}%")
+                    ->orWhere('whatsapp_number', 'like', "%{$q}%");
             })
-            ->latest()
+            ->latest('id')
             ->paginate(10)
             ->withQueryString();
 
-        return view('admin.customers.index', compact('customers', 'search'));
+        return view('admin.customers.index', compact('items', 'q'));
     }
 
     public function create()
@@ -33,15 +32,15 @@ class CustomerController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:customers,email'],
-            'phone' => ['required', 'string', 'max:30'],
-            'address' => ['required', 'string'],
-            'city' => ['required', 'string', 'max:100'],
+        $data = $request->validate([
+            'full_name' => 'required|string|max:120',
+            'email' => 'required|email|unique:customers,email',
+            'whatsapp_number' => 'required|string|max:40',
+            'city' => 'required|string|max:100',
+            'shipping_address' => 'required|string',
         ]);
 
-        Customer::create($validated);
+        Customer::create($data);
 
         return redirect()->route('admin.customers.index')->with('success', 'Data pelanggan berhasil ditambahkan.');
     }
@@ -53,15 +52,15 @@ class CustomerController extends Controller
 
     public function update(Request $request, Customer $customer)
     {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:customers,email,' . $customer->id],
-            'phone' => ['required', 'string', 'max:30'],
-            'address' => ['required', 'string'],
-            'city' => ['required', 'string', 'max:100'],
+        $data = $request->validate([
+            'full_name' => 'required|string|max:120',
+            'email' => 'required|email|unique:customers,email,' . $customer->id,
+            'whatsapp_number' => 'required|string|max:40',
+            'city' => 'required|string|max:100',
+            'shipping_address' => 'required|string',
         ]);
 
-        $customer->update($validated);
+        $customer->update($data);
 
         return redirect()->route('admin.customers.index')->with('success', 'Data pelanggan berhasil diperbarui.');
     }
@@ -69,6 +68,7 @@ class CustomerController extends Controller
     public function destroy(Customer $customer)
     {
         $customer->delete();
+
         return redirect()->route('admin.customers.index')->with('success', 'Data pelanggan berhasil dihapus.');
     }
 }

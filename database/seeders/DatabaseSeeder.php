@@ -60,9 +60,9 @@ class DatabaseSeeder extends Seeder
         $customer = Customer::firstOrCreate(
             ['email' => 'pembeli@purworejo-oleh2.test'],
             [
-                'name' => 'Farid Pembeli',
-                'phone' => '081234567890',
-                'address' => 'Jl. Jenderal Sudirman No. 10',
+                'full_name' => 'Farid Pembeli',
+                'whatsapp_number' => '081234567890',
+                'shipping_address' => 'Jl. Jenderal Sudirman No. 10',
                 'city' => 'Purworejo',
             ]
         );

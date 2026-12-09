@@ -1,50 +1,40 @@
 @extends('layouts.app')
 
-@section('title', 'CRUD Pelanggan')
+@section('title', 'Data Pelanggan')
 
 @section('content')
-<div class="flex justify-between items-center mb-4">
-    <h1 class="text-xl font-bold">CRUD 3 — Data Pelanggan</h1>
-    <a href="{{ route('admin.customers.create') }}" class="bg-amber-800 text-white px-4 py-2 rounded-lg text-sm">+ Tambah Pelanggan</a>
-</div>
-
-<form action="{{ route('admin.customers.index') }}" method="GET" class="mb-4 flex gap-2">
-    <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Cari nama, email, HP, atau kota..."
-           class="w-full sm:w-96 border rounded-lg px-3 py-2 text-sm bg-white">
-    <button type="submit" class="bg-stone-800 text-white px-4 py-2 rounded-lg text-sm">Cari</button>
-</form>
-
-<div class="bg-white rounded-xl shadow border overflow-x-auto">
-    <table class="min-w-full text-sm divide-y">
-        <thead class="bg-stone-100 text-left">
-            <tr>
-                <th class="px-4 py-3">Nama</th>
-                <th class="px-4 py-3">Email / HP</th>
-                <th class="px-4 py-3">Kota</th>
-                <th class="px-4 py-3">Total Order</th>
-                <th class="px-4 py-3 text-right">Aksi</th>
-            </tr>
-        </thead>
-        <tbody class="divide-y">
-            @forelse ($customers as $customer)
+<div class="bg-white rounded-2xl border border-line p-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-line">
+        <h1 class="text-2xl font-bold">Data Pelanggan</h1>
+        <a href="{{ route('admin.customers.create') }}" class="px-5 py-2.5 rounded-full bg-burgundy text-white text-xs font-bold">+ Tambah Pelanggan</a>
+    </div>
+    <form method="GET" class="my-5 flex gap-2 max-w-md">
+        <input type="text" name="q" value="{{ $q }}" placeholder="Cari nama, kota, atau WhatsApp..." class="w-full px-4 py-2 rounded-full border border-line text-sm">
+        <button type="submit" class="px-4 py-2 rounded-full bg-burgundy-dark text-white text-xs font-semibold">Cari</button>
+    </form>
+    <div class="overflow-x-auto border border-line rounded-xl">
+        <table class="w-full text-left text-sm">
+            <thead class="bg-sand text-xs font-semibold text-muted">
+                <tr><th class="p-3.5">Nama</th><th class="p-3.5">Email &amp; WA</th><th class="p-3.5">Kota</th><th class="p-3.5">Alamat</th><th class="p-3.5 text-right">Aksi</th></tr>
+            </thead>
+            <tbody class="divide-y divide-line">
+                @foreach($items as $c)
                 <tr>
-                    <td class="px-4 py-3 font-medium">{{ $customer->name }}</td>
-                    <td class="px-4 py-3">{{ $customer->email }}<br><span class="text-xs text-stone-500">{{ $customer->phone }}</span></td>
-                    <td class="px-4 py-3">{{ $customer->city }}</td>
-                    <td class="px-4 py-3">{{ $customer->orders_count }}</td>
-                    <td class="px-4 py-3 text-right space-x-2">
-                        <a href="{{ route('admin.customers.edit', $customer) }}" class="text-blue-600 hover:underline">Edit</a>
-                        <form action="{{ route('admin.customers.destroy', $customer) }}" method="POST" class="inline" onsubmit="return confirm('Hapus pelanggan?')">
-                            @csrf @method('DELETE')
-                            <button type="submit" class="text-red-600 hover:underline">Hapus</button>
+                    <td class="p-3.5 font-semibold">{{ $c->full_name }}</td>
+                    <td class="p-3.5 text-xs">{{ $c->email }} • {{ $c->whatsapp_number }}</td>
+                    <td class="p-3.5">{{ $c->city }}</td>
+                    <td class="p-3.5 text-xs text-muted">{{ $c->shipping_address }}</td>
+                    <td class="p-3.5 text-right whitespace-nowrap space-x-1">
+                        <a href="{{ route('admin.customers.edit', $c) }}" class="px-3 py-1 rounded-full border border-line text-xs font-semibold">Edit</a>
+                        <form method="POST" action="{{ route('admin.customers.destroy', $c) }}" class="inline">@csrf @method('DELETE')
+                            <button type="submit" class="px-3 py-1 rounded-full bg-burgundy-soft text-burgundy text-xs font-semibold">Hapus</button>
                         </form>
                     </td>
                 </tr>
-            @empty
-                <tr><td colspan="5" class="px-4 py-6 text-center text-stone-500">Data tidak ditemukan.</td></tr>
-            @endforelse
-        </tbody>
-    </table>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+    <div class="mt-4">{{ $items->links() }}</div>
 </div>
-<div class="mt-4">{{ $customers->links() }}</div>
 @endsection

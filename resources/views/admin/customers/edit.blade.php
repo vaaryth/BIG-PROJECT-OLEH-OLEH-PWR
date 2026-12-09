@@ -3,52 +3,18 @@
 @section('title', 'Edit Pelanggan')
 
 @section('content')
-<div class="max-w-2xl mx-auto bg-white p-6 rounded-xl shadow border border-stone-200">
-    <div class="flex items-center justify-between mb-4">
-        <h1 class="text-xl font-bold">Edit Pelanggan</h1>
-        <a href="{{ route('admin.customers.index') }}" class="text-sm text-stone-600 hover:underline">Kembali</a>
-    </div>
-
-    <form action="{{ route('admin.customers.update', $customer) }}" method="POST" class="space-y-4">
-        @csrf
-        @method('PUT')
-
-        <div>
-            <label class="block text-sm font-medium mb-1">Nama Lengkap</label>
-            <input type="text" name="name" value="{{ old('name', $customer->name) }}" required
-                   class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm">
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-                <label class="block text-sm font-medium mb-1">Email</label>
-                <input type="email" name="email" value="{{ old('email', $customer->email) }}" required
-                       class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm">
-            </div>
-            <div>
-                <label class="block text-sm font-medium mb-1">No. HP / WhatsApp</label>
-                <input type="text" name="phone" value="{{ old('phone', $customer->phone) }}" required
-                       class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm">
-            </div>
-        </div>
-
-        <div>
-            <label class="block text-sm font-medium mb-1">Kota / Kabupaten</label>
-            <input type="text" name="city" value="{{ old('city', $customer->city) }}" required
-                   class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm">
-        </div>
-
-        <div>
-            <label class="block text-sm font-medium mb-1">Alamat Lengkap</label>
-            <textarea name="address" rows="3" required
-                      class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm">{{ old('address', $customer->address) }}</textarea>
-        </div>
-
-        <div class="pt-2 flex justify-end gap-2">
-            <a href="{{ route('admin.customers.index') }}" class="px-4 py-2 rounded-lg border text-sm">Batal</a>
-            <button type="submit" class="bg-amber-800 hover:bg-amber-900 text-white px-5 py-2 rounded-lg text-sm font-medium">
-                Simpan Perubahan
-            </button>
+<div class="bg-white rounded-2xl border border-line p-6 max-w-xl">
+    <h1 class="text-2xl font-bold pb-4 border-b border-line">Edit Pelanggan</h1>
+    <form method="POST" action="{{ route('admin.customers.update', $customer) }}" class="mt-5 space-y-4 text-sm">
+        @csrf @method('PUT')
+        <div><label class="block text-xs font-semibold mb-1">Nama Lengkap</label><input type="text" name="full_name" value="{{ $customer->full_name }}" required class="w-full px-3.5 py-2 rounded-xl border border-line"></div>
+        <div><label class="block text-xs font-semibold mb-1">Email</label><input type="email" name="email" value="{{ $customer->email }}" required class="w-full px-3.5 py-2 rounded-xl border border-line"></div>
+        <div><label class="block text-xs font-semibold mb-1">No. WhatsApp</label><input type="text" name="whatsapp_number" value="{{ $customer->whatsapp_number }}" required class="w-full px-3.5 py-2 rounded-xl border border-line"></div>
+        <div><label class="block text-xs font-semibold mb-1">Kota</label><input type="text" name="city" value="{{ $customer->city }}" required class="w-full px-3.5 py-2 rounded-xl border border-line"></div>
+        <div><label class="block text-xs font-semibold mb-1">Alamat Pengiriman</label><textarea name="shipping_address" rows="2" required class="w-full px-3.5 py-2 rounded-xl border border-line">{{ $customer->shipping_address }}</textarea></div>
+        <div class="flex gap-2 pt-2">
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-burgundy text-white text-xs font-bold">Perbarui</button>
+            <a href="{{ route('admin.customers.index') }}" class="px-4 py-2.5 rounded-full border border-line text-xs font-semibold">Batal</a>
         </div>
     </form>
 </div>

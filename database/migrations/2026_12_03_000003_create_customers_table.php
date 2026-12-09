@@ -10,11 +10,11 @@ return new class extends Migration
     {
         Schema::create('customers', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('full_name');
             $table->string('email')->unique();
-            $table->string('phone', 30);
-            $table->text('address');
-            $table->string('city')->default('Purworejo');
+            $table->string('whatsapp_number', 30);
+            $table->string('city');
+            $table->text('shipping_address');
             $table->timestamps();
         });
     }

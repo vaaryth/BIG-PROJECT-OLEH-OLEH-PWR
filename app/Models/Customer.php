@@ -10,10 +10,11 @@ class Customer extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'email', 'phone', 'address', 'city'];
-
-    public function orders(): HasMany
-    {
-        return $this->hasMany(Order::class);
-    }
+    protected $fillable = [
+        'full_name',
+        'email',
+        'whatsapp_number',
+        'city',
+        'shipping_address',
+    ];
 }
