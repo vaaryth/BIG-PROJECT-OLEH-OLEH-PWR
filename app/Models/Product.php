@@ -12,7 +12,7 @@ class Product extends Model
     use HasFactory;
 
     protected $fillable = [
-        'category_id',
+        'umkm_partner_id',
         'name',
         'origin_area',
         'weight_gram',
@@ -21,9 +21,9 @@ class Product extends Model
         'description',
     ];
 
-    public function category(): BelongsTo
+    public function umkmPartner(): BelongsTo
     {
-        return $this->belongsTo(Category::class);
+        return $this->belongsTo(UmkmPartner::class);
     }
 
     public function orders(): HasMany

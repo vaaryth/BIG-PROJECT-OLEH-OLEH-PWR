@@ -9,7 +9,7 @@
 </div>
 
 <form action="{{ route('admin.products.index') }}" method="GET" class="mb-4 flex gap-2">
-    <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Cari nama produk, asal daerah, atau kategori..."
+    <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Cari nama produk, asal daerah, atau UMKM..."
            class="w-full sm:w-96 border rounded-lg px-3 py-2 text-sm bg-white">
     <button type="submit" class="bg-stone-800 text-white px-4 py-2 rounded-lg text-sm">Cari</button>
 </form>
@@ -19,7 +19,7 @@
         <thead class="bg-stone-100 text-left">
             <tr>
                 <th class="px-4 py-3">Produk</th>
-                <th class="px-4 py-3">Kategori</th>
+                <th class="px-4 py-3">UMKM</th>
                 <th class="px-4 py-3">Asal Daerah</th>
                 <th class="px-4 py-3">Harga</th>
                 <th class="px-4 py-3">Stok</th>
@@ -30,7 +30,7 @@
             @forelse ($products as $product)
                 <tr>
                     <td class="px-4 py-3 font-medium">{{ $product->name }}</td>
-                    <td class="px-4 py-3">{{ $product->category->name ?? '-' }}</td>
+                    <td class="px-4 py-3">{{ $product->umkmPartner->business_name ?? '-' }}</td>
                     <td class="px-4 py-3">{{ $product->origin_area }}</td>
                     <td class="px-4 py-3">Rp {{ number_format($product->price, 0, ',', '.') }}</td>
                     <td class="px-4 py-3">{{ $product->stock }}</td>

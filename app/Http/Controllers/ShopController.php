@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
+use App\Models\UmkmPartner;
 use App\Models\Customer;
 use App\Models\Order;
 use App\Models\Product;
@@ -20,14 +20,15 @@ class ShopController extends Controller
                 ->with('error', 'Akun Admin tidak bisa mengakses Katalog Pembeli.');
         }
 
-        if (! session()->has('customer_id')) {
+        if (!session()->has('customer_id')) {
             return redirect()
                 ->route('customer.login')
                 ->with('error', 'Silakan login sebagai pelanggan terlebih dahulu untuk mengakses katalog.');
         }
 
         $customer = Customer::find(session('customer_id'));
-        if (! $customer) {
+
+        if (!$customer) {
             session()->forget(['customer_id', 'customer_name', 'cart']);
 
             return redirect()
@@ -45,24 +46,34 @@ class ShopController extends Controller
         }
 
         $search = $request->input('search');
-        $categoryId = $request->input('category_id');
+        $umkmPartnerId = $request->input('umkm_partner_id');
 
-        $categories = Category::orderBy('name')->get();
+        $umkmPartners = UmkmPartner::orderBy('business_name')->get();
 
-        $products = Product::with('category')
-            ->when($categoryId, fn ($q) => $q->where('category_id', $categoryId))
-            ->when($search, function ($q, $search) {
-                $q->where(function ($sub) use ($search) {
+        $products = Product::with('umkmPartner')
+            ->when($umkmPartnerId, function ($query, $umkmPartnerId) {
+                $query->where('umkm_partner_id', $umkmPartnerId);
+            })
+            ->when($search, function ($query, $search) {
+                $query->where(function ($sub) use ($search) {
                     $sub->where('name', 'like', "%{$search}%")
                         ->orWhere('origin_area', 'like', "%{$search}%")
-                        ->orWhere('description', 'like', "%{$search}%");
+                        ->orWhere('description', 'like', "%{$search}%")
+                        ->orWhereHas('umkmPartner', function ($umkm) use ($search) {
+                            $umkm->where('business_name', 'like', "%{$search}%");
+                        });
                 });
             })
             ->latest()
             ->paginate(8)
             ->withQueryString();
 
-        return view('shop.index', compact('products', 'categories', 'search', 'categoryId'));
+        return view('shop.index', compact(
+            'products',
+            'umkmPartners',
+            'search',
+            'umkmPartnerId'
+        ));
     }
 
     public function show(Product $product)
@@ -71,7 +82,7 @@ class ShopController extends Controller
             return $redirect;
         }
 
-        $product->load('category');
+        $product->load('umkmPartner');
 
         $activeCustomer = session('customer_id')
             ? Customer::find(session('customer_id'))
@@ -88,17 +99,19 @@ class ShopController extends Controller
         }
 
         $validated = $request->validate([
-            'name'     => ['required', 'string', 'max:255'],
-            'email'    => ['required', 'email', 'max:255'],
-            'phone'    => ['required', 'string', 'max:30'],
-            'city'     => ['required', 'string', 'max:100'],
-            'address'  => ['required', 'string'],
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
+            'phone' => ['required', 'string', 'max:30'],
+            'city' => ['required', 'string', 'max:100'],
+            'address' => ['required', 'string'],
             'quantity' => ['required', 'integer', 'min:1', 'max:' . max(1, $product->stock)],
-            'notes'    => ['nullable', 'string'],
+            'notes' => ['nullable', 'string'],
         ]);
 
         if ($product->stock < $validated['quantity']) {
-            return back()->withErrors(['quantity' => 'Stok produk tidak mencukupi.'])->withInput();
+            return back()->withErrors([
+                'quantity' => 'Stok produk tidak mencukupi.'
+            ])->withInput();
         }
 
         try {
@@ -114,13 +127,13 @@ class ShopController extends Controller
                 $orderCode = 'PWR-' . now()->format('YmdHis') . '-' . rand(10, 99);
 
                 $createdOrder = Order::create([
-                    'order_code'  => $orderCode,
+                    'order_code' => $orderCode,
                     'customer_id' => $customer->id,
-                    'product_id'  => $lockedProduct->id,
-                    'quantity'    => $validated['quantity'],
+                    'product_id' => $lockedProduct->id,
+                    'quantity' => $validated['quantity'],
                     'total_price' => $totalPrice,
-                    'status'      => 'pending',
-                    'notes'       => $validated['notes'] ?? null,
+                    'status' => 'pending',
+                    'notes' => $validated['notes'] ?? null,
                 ]);
 
                 $lockedProduct->decrement('stock', $validated['quantity']);
@@ -128,7 +141,9 @@ class ShopController extends Controller
                 return $createdOrder;
             });
         } catch (\RuntimeException $e) {
-            return back()->withErrors(['quantity' => $e->getMessage()])->withInput();
+            return back()->withErrors([
+                'quantity' => $e->getMessage()
+            ])->withInput();
         }
 
         return redirect()
@@ -167,7 +182,7 @@ class ShopController extends Controller
 
         $cart[$product->id] = [
             'product_id' => $product->id,
-            'quantity'   => $newQty,
+            'quantity' => $newQty,
         ];
 
         session()->put('cart', $cart);
@@ -189,7 +204,7 @@ class ShopController extends Controller
         } else {
             $cart[$product->id] = [
                 'product_id' => $product->id,
-                'quantity'   => min(max(1, $product->stock), $qty),
+                'quantity' => min(max(1, $product->stock), $qty),
             ];
         }
 
@@ -206,6 +221,7 @@ class ShopController extends Controller
 
         $cart = session()->get('cart', []);
         unset($cart[$product->id]);
+
         session()->put('cart', $cart);
 
         return back()->with('success', $product->name . ' dihapus dari keranjang.');
@@ -241,12 +257,12 @@ class ShopController extends Controller
         }
 
         $validated = $request->validate([
-            'name'    => ['required', 'string', 'max:255'],
-            'email'   => ['required', 'email', 'max:255'],
-            'phone'   => ['required', 'string', 'max:30'],
-            'city'    => ['required', 'string', 'max:100'],
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
+            'phone' => ['required', 'string', 'max:30'],
+            'city' => ['required', 'string', 'max:100'],
             'address' => ['required', 'string'],
-            'notes'   => ['nullable', 'string'],
+            'notes' => ['nullable', 'string'],
         ]);
 
         [$items, ] = $this->getCartDetails();
@@ -272,13 +288,13 @@ class ShopController extends Controller
                     }
 
                     $orders[] = Order::create([
-                        'order_code'  => $baseCode . ($index > 0 ? '-' . ($index + 1) : ''),
+                        'order_code' => $baseCode . ($index > 0 ? '-' . ($index + 1) : ''),
                         'customer_id' => $customer->id,
-                        'product_id'  => $lockedProduct->id,
-                        'quantity'    => $qty,
+                        'product_id' => $lockedProduct->id,
+                        'quantity' => $qty,
                         'total_price' => $lockedProduct->price * $qty,
-                        'status'      => 'pending',
-                        'notes'       => $validated['notes'] ?? null,
+                        'status' => 'pending',
+                        'notes' => $validated['notes'] ?? null,
                     ]);
 
                     $lockedProduct->decrement('stock', $qty);
@@ -322,11 +338,12 @@ class ShopController extends Controller
     private function getCartDetails(): array
     {
         $cart = session()->get('cart', []);
+
         if (empty($cart)) {
             return [[], 0];
         }
 
-        $products = Product::with('category')
+        $products = Product::with('umkmPartner')
             ->whereIn('id', array_keys($cart))
             ->get()
             ->keyBy('id');
@@ -336,11 +353,13 @@ class ShopController extends Controller
 
         foreach ($cart as $productId => $entry) {
             $product = $products->get($productId);
-            if (! $product) {
+
+            if (!$product) {
                 continue;
             }
 
             $qty = min($product->stock, (int) ($entry['quantity'] ?? 1));
+
             if ($qty < 1) {
                 continue;
             }
@@ -349,8 +368,8 @@ class ShopController extends Controller
             $subtotal += $lineTotal;
 
             $items[] = [
-                'product'    => $product,
-                'quantity'   => $qty,
+                'product' => $product,
+                'quantity' => $qty,
                 'line_total' => $lineTotal,
             ];
         }
@@ -361,12 +380,12 @@ class ShopController extends Controller
     private function upsertCustomerFromCheckout(array $validated): Customer
     {
         $rawData = [
-            'name'             => $validated['name'],
-            'full_name'        => $validated['name'],
-            'phone'            => $validated['phone'],
-            'whatsapp_number'  => $validated['phone'],
-            'city'             => $validated['city'],
-            'address'          => $validated['address'],
+            'name' => $validated['name'],
+            'full_name' => $validated['name'],
+            'phone' => $validated['phone'],
+            'whatsapp_number' => $validated['phone'],
+            'city' => $validated['city'],
+            'address' => $validated['address'],
             'shipping_address' => $validated['address'],
         ];
 
@@ -379,7 +398,7 @@ class ShopController extends Controller
         );
 
         session([
-            'customer_id'   => $customer->id,
+            'customer_id' => $customer->id,
             'customer_name' => $customer->full_name ?? $customer->name ?? $validated['name'],
         ]);
 

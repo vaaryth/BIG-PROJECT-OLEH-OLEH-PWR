@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\UmkmPartnerController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
@@ -42,7 +42,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 
 // SISI ADMIN / PENJUAL (4 CRUD: Kategori, Produk, Pelanggan, Pesanan)
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
-    Route::resource('categories', CategoryController::class)->except(['show']);
+    Route::resource('umkm-partners', UmkmPartnerController::class)->except(['show']);
     Route::resource('products', ProductController::class)->except(['show']);
     Route::resource('customers', CustomerController::class)->except(['show']);
     Route::resource('orders', OrderController::class)->except(['show']);

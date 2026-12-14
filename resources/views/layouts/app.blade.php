@@ -20,7 +20,7 @@
 
             <div class="flex flex-wrap items-center gap-4 text-sm">
                 @auth
-                    <a href="{{ route('admin.categories.index') }}" class="hover:text-amber-200">Kategori</a>
+                    <a href="{{ route('admin.umkm-partners.index') }}" class="hover:text-amber-200">UMKM</a>
                     <a href="{{ route('admin.products.index') }}" class="hover:text-amber-200">Produk</a>
                     <a href="{{ route('admin.customers.index') }}" class="hover:text-amber-200">Pelanggan</a>
                     <a href="{{ route('admin.orders.index') }}" class="hover:text-amber-200">Pesanan</a>

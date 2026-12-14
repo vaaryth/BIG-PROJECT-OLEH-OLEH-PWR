@@ -33,16 +33,22 @@
     <input type="text" name="search" value="{{ $search ?? '' }}"
            placeholder="Cari nama camilan, asal daerah (Grabag, Kutoarjo, Kaligesing)..."
            class="flex-1 border border-stone-300 rounded-lg px-4 py-2 text-sm bg-white">
-    <select name="category_id" class="border border-stone-300 rounded-lg px-3 py-2 text-sm bg-white">
-        <option value="">Semua Kategori</option>
-        @foreach ($categories as $cat)
-            <option value="{{ $cat->id }}" @selected(($categoryId ?? '') == $cat->id)>{{ $cat->name }}</option>
+
+    <select name="umkm_partner_id" class="border border-stone-300 rounded-lg px-3 py-2 text-sm bg-white">
+        <option value="">Semua UMKM</option>
+        @foreach ($umkmPartners as $umkmPartner)
+            <option value="{{ $umkmPartner->id }}"
+                @selected(($umkmPartnerId ?? '') == $umkmPartner->id)>
+                {{ $umkmPartner->business_name }}
+            </option>
         @endforeach
     </select>
+
     <button type="submit" class="bg-amber-800 hover:bg-amber-900 text-white px-5 py-2 rounded-lg text-sm font-medium">
         Cari
     </button>
-    @if(!empty($search) || !empty($categoryId))
+
+    @if(!empty($search) || !empty($umkmPartnerId))
         <a href="{{ route('shop.index') }}" class="bg-stone-200 hover:bg-stone-300 text-stone-700 px-4 py-2 rounded-lg text-sm flex items-center justify-center">
             Reset
         </a>
@@ -54,16 +60,23 @@
         <div class="bg-white rounded-xl shadow border border-stone-200 p-4 flex flex-col justify-between">
             <div>
                 <span class="inline-block text-xs bg-amber-100 text-amber-900 px-2 py-0.5 rounded mb-2">
-                    {{ $product->category->name ?? 'Umum' }}
+                    {{ $product->umkmPartner->business_name ?? 'Umum' }}
                 </span>
+
                 <h2 class="font-bold text-base text-stone-900">{{ $product->name }}</h2>
-                <p class="text-xs text-stone-500 mt-0.5">Asal: {{ $product->origin_area }} • {{ $product->weight_gram }}g</p>
+
+                <p class="text-xs text-stone-500 mt-0.5">
+                    Asal: {{ $product->origin_area }} • {{ $product->weight_gram }}g
+                </p>
+
                 <p class="text-sm text-stone-600 mt-2 line-clamp-2">{{ $product->description }}</p>
             </div>
 
             <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
                 <div>
-                    <div class="font-bold text-amber-900">Rp {{ number_format($product->price, 0, ',', '.') }}</div>
+                    <div class="font-bold text-amber-900">
+                        Rp {{ number_format($product->price, 0, ',', '.') }}
+                    </div>
                     <div class="text-xs text-stone-500">Stok: {{ $product->stock }}</div>
                 </div>
 

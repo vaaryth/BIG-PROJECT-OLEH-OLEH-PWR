@@ -14,15 +14,18 @@
         @method('PUT')
 
         <div>
-            <label class="block text-sm font-medium mb-1">Kategori</label>
-            <select name="category_id" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm bg-white">
-                <option value="">-- Pilih Kategori --</option>
-                @foreach ($categories as $category)
-                    <option value="{{ $category->id }}" @selected(old('category_id', $product->category_id) == $category->id)>
-                        {{ $category->name }}
+            <label class="block text-sm font-medium mb-1">UMKM</label>
+            <select name="umkm_partner_id" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm bg-white">
+                <option value="">-- Pilih UMKM --</option>
+                @foreach ($umkmPartners as $umkmPartner)
+                    <option value="{{ $umkmPartner->id }}" @selected(old('umkm_partner_id', $product->umkm_partner_id) == $umkmPartner->id)>
+                        {{ $umkmPartner->business_name }}
                     </option>
                 @endforeach
             </select>
+            @error('umkm_partner_id')
+                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+            @enderror
         </div>
 
         <div>

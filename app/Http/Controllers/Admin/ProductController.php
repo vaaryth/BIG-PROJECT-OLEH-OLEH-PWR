@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Category;
+use App\Models\UmkmPartner;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -13,12 +13,14 @@ class ProductController extends Controller
     {
         $search = $request->input('search');
 
-        $products = Product::with('category')
+        $products = Product::with('umkmPartner')
             ->when($search, function ($query, $search) {
                 $query->where(function ($sub) use ($search) {
                     $sub->where('name', 'like', "%{$search}%")
                         ->orWhere('origin_area', 'like', "%{$search}%")
-                        ->orWhereHas('category', fn ($c) => $c->where('name', 'like', "%{$search}%"));
+                        ->orWhereHas('umkmPartner', function ($umkm) use ($search) {
+                            $umkm->where('business_name', 'like', "%{$search}%");
+                        });
                 });
             })
             ->latest()
@@ -30,14 +32,15 @@ class ProductController extends Controller
 
     public function create()
     {
-        $categories = Category::orderBy('name')->get();
-        return view('admin.products.create', compact('categories'));
+        $umkmPartners = UmkmPartner::orderBy('business_name')->get();
+
+        return view('admin.products.create', compact('umkmPartners'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'category_id' => ['required', 'exists:categories,id'],
+            'umkm_partner_id' => ['required', 'exists:umkm_partners,id'],
             'name' => ['required', 'string', 'max:255'],
             'origin_area' => ['required', 'string', 'max:255'],
             'weight_gram' => ['required', 'integer', 'min:1'],
@@ -48,19 +51,22 @@ class ProductController extends Controller
 
         Product::create($validated);
 
-        return redirect()->route('admin.products.index')->with('success', 'Produk oleh-oleh berhasil ditambahkan.');
+        return redirect()
+            ->route('admin.products.index')
+            ->with('success', 'Produk oleh-oleh berhasil ditambahkan.');
     }
 
     public function edit(Product $product)
     {
-        $categories = Category::orderBy('name')->get();
-        return view('admin.products.edit', compact('product', 'categories'));
+        $umkmPartners = UmkmPartner::orderBy('business_name')->get();
+
+        return view('admin.products.edit', compact('product', 'umkmPartners'));
     }
 
     public function update(Request $request, Product $product)
     {
         $validated = $request->validate([
-            'category_id' => ['required', 'exists:categories,id'],
+            'umkm_partner_id' => ['required', 'exists:umkm_partners,id'],
             'name' => ['required', 'string', 'max:255'],
             'origin_area' => ['required', 'string', 'max:255'],
             'weight_gram' => ['required', 'integer', 'min:1'],
@@ -71,12 +77,17 @@ class ProductController extends Controller
 
         $product->update($validated);
 
-        return redirect()->route('admin.products.index')->with('success', 'Produk oleh-oleh berhasil diperbarui.');
+        return redirect()
+            ->route('admin.products.index')
+            ->with('success', 'Produk oleh-oleh berhasil diperbarui.');
     }
 
     public function destroy(Product $product)
     {
         $product->delete();
-        return redirect()->route('admin.products.index')->with('success', 'Produk oleh-oleh berhasil dihapus.');
+
+        return redirect()
+            ->route('admin.products.index')
+            ->with('success', 'Produk oleh-oleh berhasil dihapus.');
     }
 }
