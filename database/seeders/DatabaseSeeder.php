@@ -62,7 +62,7 @@ class DatabaseSeeder extends Seeder
                 'weight' => 250,
                 'shelf_life' => 45,
                 'description' => 'Lanting singkong renyah khas Kutoarjo berbentuk angka delapan dengan bumbu bawang putih ulek dan ketumbar sangrai.',
-                'image' => '/images/no-image.svg',
+                'image' => '/images/lanting.jpeg',
             ],
             [
                 'umkm_partner_id' => $createdUmkm[1]->id,
