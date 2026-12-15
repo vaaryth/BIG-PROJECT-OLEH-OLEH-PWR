@@ -10,13 +10,17 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('category_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('umkm_partner_id')->nullable()->constrained('umkm_partners')->nullOnDelete();
             $table->string('name');
-            $table->string('origin_area');
-            $table->unsignedInteger('weight_gram')->default(250);
-            $table->decimal('price', 12, 2)->default(0);
+            $table->string('category');
+            $table->string('umkm_name');
+            $table->string('origin');
+            $table->unsignedInteger('price');
             $table->unsignedInteger('stock')->default(0);
+            $table->unsignedInteger('weight')->default(250);
+            $table->unsignedInteger('shelf_life')->default(30);
             $table->text('description')->nullable();
+            $table->string('image')->nullable();
             $table->timestamps();
         });
     }

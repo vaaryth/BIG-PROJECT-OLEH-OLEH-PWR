@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Product extends Model
 {
@@ -14,20 +13,19 @@ class Product extends Model
     protected $fillable = [
         'umkm_partner_id',
         'name',
-        'origin_area',
-        'weight_gram',
+        'category',
+        'umkm_name',
+        'origin',
         'price',
         'stock',
+        'weight',
+        'shelf_life',
         'description',
+        'image',
     ];
 
     public function umkmPartner(): BelongsTo
     {
         return $this->belongsTo(UmkmPartner::class);
-    }
-
-    public function orders(): HasMany
-    {
-        return $this->hasMany(Order::class);
     }
 }

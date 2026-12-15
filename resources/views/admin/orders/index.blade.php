@@ -1,52 +1,39 @@
-@extends('layouts.app')
-
-@section('title', 'CRUD Pesanan')
-
+@extends('layouts.admin')
+@section('title', 'Pesanan Masuk')
 @section('content')
-<div class="flex justify-between items-center mb-4">
-    <h1 class="text-xl font-bold">CRUD 4 — Pesanan &amp; Transaksi</h1>
-    <a href="{{ route('admin.orders.create') }}" class="bg-amber-800 text-white px-4 py-2 rounded-lg text-sm">+ Tambah Pesanan</a>
-</div>
-
-<form action="{{ route('admin.orders.index') }}" method="GET" class="mb-4 flex gap-2">
-    <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Cari kode pesanan, pelanggan, produk, atau status..."
-           class="w-full sm:w-96 border rounded-lg px-3 py-2 text-sm bg-white">
-    <button type="submit" class="bg-stone-800 text-white px-4 py-2 rounded-lg text-sm">Cari</button>
-</form>
-
-<div class="bg-white rounded-xl shadow border overflow-x-auto">
-    <table class="min-w-full text-sm divide-y">
-        <thead class="bg-stone-100 text-left">
-            <tr>
-                <th class="px-4 py-3">Kode</th>
-                <th class="px-4 py-3">Pelanggan</th>
-                <th class="px-4 py-3">Produk &amp; Qty</th>
-                <th class="px-4 py-3">Total</th>
-                <th class="px-4 py-3">Status</th>
-                <th class="px-4 py-3 text-right">Aksi</th>
-            </tr>
-        </thead>
-        <tbody class="divide-y">
-            @forelse ($orders as $order)
+<div class="bg-white rounded-2xl border border-line p-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-line">
+        <h1 class="text-2xl font-bold">Pesanan Masuk</h1>
+        <a href="{{ route('admin.orders.create') }}" class="px-5 py-2.5 rounded-full bg-burgundy text-white text-xs font-bold">+ Tambah Pesanan</a>
+    </div>
+    <form method="GET" class="my-5 flex gap-2 max-w-md">
+        <input type="text" name="q" value="{{ $q }}" placeholder="Cari invoice atau nama pembeli..." class="w-full px-4 py-2 rounded-full border border-line text-sm">
+        <button type="submit" class="px-4 py-2 rounded-full bg-burgundy-dark text-white text-xs font-semibold">Cari</button>
+    </form>
+    <div class="overflow-x-auto border border-line rounded-xl">
+        <table class="w-full text-left text-sm">
+            <thead class="bg-sand text-xs font-semibold text-muted">
+                <tr><th class="p-3.5">Invoice</th><th class="p-3.5">Pembeli</th><th class="p-3.5">Item</th><th class="p-3.5 text-right">Total</th><th class="p-3.5">Status</th><th class="p-3.5 text-right">Aksi</th></tr>
+            </thead>
+            <tbody class="divide-y divide-line">
+                @foreach($items as $o)
                 <tr>
-                    <td class="px-4 py-3 font-mono text-xs">{{ $order->order_code }}</td>
-                    <td class="px-4 py-3">{{ $order->customer->name ?? '-' }}</td>
-                    <td class="px-4 py-3">{{ $order->product->name ?? '-' }} ({{ $order->quantity }})</td>
-                    <td class="px-4 py-3 font-medium">Rp {{ number_format($order->total_price, 0, ',', '.') }}</td>
-                    <td class="px-4 py-3 uppercase text-xs font-semibold">{{ $order->status }}</td>
-                    <td class="px-4 py-3 text-right space-x-2">
-                        <a href="{{ route('admin.orders.edit', $order) }}" class="text-blue-600 hover:underline">Edit</a>
-                        <form action="{{ route('admin.orders.destroy', $order) }}" method="POST" class="inline" onsubmit="return confirm('Hapus pesanan?')">
-                            @csrf @method('DELETE')
-                            <button type="submit" class="text-red-600 hover:underline">Hapus</button>
+                    <td class="p-3.5 font-bold">{{ $o->order_code }}</td>
+                    <td class="p-3.5">{{ $o->customer_name }} ({{ $o->city }})</td>
+                    <td class="p-3.5 text-xs text-muted">{{ $o->items_summary }}</td>
+                    <td class="p-3.5 text-right font-bold tabular-nums">Rp {{ number_format($o->total_amount, 0, ',', '.') }}</td>
+                    <td class="p-3.5 text-xs font-bold uppercase">{{ $o->status }}</td>
+                    <td class="p-3.5 text-right whitespace-nowrap space-x-1">
+                        <a href="{{ route('admin.orders.edit', $o) }}" class="px-3 py-1 rounded-full border border-line text-xs font-semibold">Edit</a>
+                        <form method="POST" action="{{ route('admin.orders.destroy', $o) }}" class="inline">@csrf @method('DELETE')
+                            <button type="submit" class="px-3 py-1 rounded-full bg-burgundy-soft text-burgundy text-xs font-semibold">Hapus</button>
                         </form>
                     </td>
                 </tr>
-            @empty
-                <tr><td colspan="6" class="px-4 py-6 text-center text-stone-500">Data tidak ditemukan.</td></tr>
-            @endforelse
-        </tbody>
-    </table>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+    <div class="mt-4">{{ $items->links() }}</div>
 </div>
-<div class="mt-4">{{ $orders->links() }}</div>
 @endsection

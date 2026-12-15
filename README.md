@@ -1,58 +1,29 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# PurwoRasa — Etalase Oleh-Oleh Khas Purworejo
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi untuk menampilkan katalog dan mengelola produk oleh-oleh khas Purworejo. Proyek menggunakan **Laravel 13**, **Blade**, **Tailwind CSS**, dan **JavaScript** untuk interaksi halaman. Tidak menggunakan Livewire, Vue.js, atau package engine lain.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Etalase produk dengan pencarian, filter kategori, dan detail produk. Pengunjung tanpa login hanya dapat melihat katalog, sedangkan pelanggan yang sudah login dapat menambahkan produk ke keranjang, memesan langsung, dan melakukan checkout.
+- Autentikasi kelompok: daftar pelanggan, login dengan pilihan jenis akun, lupa password, reset password, dan logout.
+- Dua jenis akun: admin dan pelanggan. Pendaftaran mandiri hanya membuat akun pelanggan, sedangkan akun admin disediakan melalui data seeder.
+- Empat modul CRUD terpisah pada area admin: Produk, Mitra UMKM, Pesanan, dan Pelanggan. Setiap halaman index menampilkan tabel, pencarian, dan pagination.
+- Area admin hanya digunakan untuk pengelolaan data dan tidak menampilkan navigasi ke etalase maupun checkout.
+- Pelanggan dapat melihat daftar pesanan yang sudah tercatat pada akunnya. Akses keranjang, checkout, dan riwayat pesanan dibatasi khusus untuk akun pelanggan yang sudah login; admin hanya mengakses panel pengelolaan.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Pembagian modul individu (contoh untuk kelompok)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. Mahasiswa 1: CRUD Produk.
+2. Mahasiswa 2: CRUD Mitra UMKM.
+3. Mahasiswa 3: CRUD Pesanan.
+4. Mahasiswa 4 (bila ada): CRUD Pelanggan.
 
-## Learning Laravel
+Untuk kelompok 3 orang, pilih tiga modul CRUD berbeda. Fitur autentikasi merupakan bagian kelompok, bukan pengganti bagian CRUD individu.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Persyaratan lokal
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.3 atau lebih baru, Composer, dan MySQL/MariaDB (misalnya XAMPP atau Laragon).
+- Ekstensi PHP umum Laravel, termasuk `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `tokenizer`, `xml`, dan `ctype`.
+- Browser dengan koneksi internet untuk memuat Tailwind CSS dan Google Fonts melalui CDN.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Lihat `PANDUAN_MENJALANKAN.md` untuk langkah instalasi.

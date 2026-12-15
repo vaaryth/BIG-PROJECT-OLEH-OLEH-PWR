@@ -1,70 +1,31 @@
-@extends('layouts.app')
-
+@extends('layouts.admin')
 @section('title', 'Tambah Pesanan')
-
 @section('content')
-<div class="max-w-2xl mx-auto bg-white p-6 rounded-xl shadow border border-stone-200">
-    <div class="flex items-center justify-between mb-4">
-        <h1 class="text-xl font-bold">Tambah Pesanan / Transaksi</h1>
-        <a href="{{ route('admin.orders.index') }}" class="text-sm text-stone-600 hover:underline">Kembali</a>
-    </div>
-
-    <form action="{{ route('admin.orders.store') }}" method="POST" class="space-y-4">
+<div class="bg-white rounded-2xl border border-line p-6 max-w-2xl">
+    <h1 class="text-2xl font-bold pb-4 border-b border-line">Tambah Pesanan</h1>
+    <form method="POST" action="{{ route('admin.orders.store') }}" class="mt-5 space-y-4 text-sm">
         @csrf
-
-        <div>
-            <label class="block text-sm font-medium mb-1">Pelanggan</label>
-            <select name="customer_id" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm bg-white">
-                <option value="">-- Pilih Pelanggan --</option>
-                @foreach ($customers as $customer)
-                    <option value="{{ $customer->id }}" @selected(old('customer_id') == $customer->id)>
-                        {{ $customer->name }} ({{ $customer->city }})
-                    </option>
-                @endforeach
-            </select>
+        <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold mb-1">Nama Pembeli</label><input type="text" name="customer_name" required class="w-full px-3.5 py-2 rounded-xl border border-line"></div>
+            <div><label class="block text-xs font-semibold mb-1">No. HP</label><input type="text" name="customer_phone" required class="w-full px-3.5 py-2 rounded-xl border border-line"></div>
         </div>
-
-        <div>
-            <label class="block text-sm font-medium mb-1">Produk Oleh-Oleh</label>
-            <select name="product_id" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm bg-white">
-                <option value="">-- Pilih Produk --</option>
-                @foreach ($products as $product)
-                    <option value="{{ $product->id }}" @selected(old('product_id') == $product->id)>
-                        {{ $product->name }} — Rp {{ number_format($product->price, 0, ',', '.') }} (Stok: {{ $product->stock }})
-                    </option>
-                @endforeach
-            </select>
+        <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold mb-1">Kota</label><input type="text" name="city" required class="w-full px-3.5 py-2 rounded-xl border border-line"></div>
+            <div><label class="block text-xs font-semibold mb-1">Status</label><select name="status" class="w-full px-3.5 py-2 rounded-xl border border-line"><option value="pending">pending</option><option value="diproses">diproses</option><option value="dikirim">dikirim</option><option value="selesai">selesai</option></select></div>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-                <label class="block text-sm font-medium mb-1">Jumlah (Quantity)</label>
-                <input type="number" name="quantity" min="1" value="{{ old('quantity', 1) }}" required
-                       class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm">
-            </div>
-            <div>
-                <label class="block text-sm font-medium mb-1">Status Pesanan</label>
-                <select name="status" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm bg-white">
-                    @foreach (['pending', 'diproses', 'dikirim', 'selesai'] as $st)
-                        <option value="{{ $st }}" @selected(old('status', 'pending') == $st)>
-                            {{ strtoupper($st) }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
+        <div><label class="block text-xs font-semibold mb-1">Alamat</label><textarea name="shipping_address" rows="2" required class="w-full px-3.5 py-2 rounded-xl border border-line"></textarea></div>
+        <div><label class="block text-xs font-semibold mb-1">Ringkasan Item</label><input type="text" name="items_summary" required class="w-full px-3.5 py-2 rounded-xl border border-line"></div>
+        <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold mb-1">Kurir</label><input type="text" name="shipping_method" value="Kurir Lokal Purworejo" required class="w-full px-3.5 py-2 rounded-xl border border-line"></div>
+            <div><label class="block text-xs font-semibold mb-1">Metode Bayar</label><select name="payment_method" class="w-full px-3.5 py-2 rounded-xl border border-line"><option value="Transfer Bank">Transfer Bank</option><option value="COD">COD</option></select></div>
         </div>
-
-        <div>
-            <label class="block text-sm font-medium mb-1">Catatan (Opsional)</label>
-            <textarea name="notes" rows="2" placeholder="Catatan pengiriman atau permintaan khusus..."
-                      class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm">{{ old('notes') }}</textarea>
+        <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold mb-1">Subtotal</label><input type="number" name="subtotal" value="20000" required class="w-full px-3.5 py-2 rounded-xl border border-line"></div>
+            <div><label class="block text-xs font-semibold mb-1">Ongkir</label><input type="number" name="shipping_cost" value="10000" required class="w-full px-3.5 py-2 rounded-xl border border-line"></div>
         </div>
-
-        <div class="pt-2 flex justify-end gap-2">
-            <a href="{{ route('admin.orders.index') }}" class="px-4 py-2 rounded-lg border text-sm">Batal</a>
-            <button type="submit" class="bg-amber-800 hover:bg-amber-900 text-white px-5 py-2 rounded-lg text-sm font-medium">
-                Simpan Pesanan
-            </button>
+        <div class="flex gap-2 pt-2">
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-burgundy text-white text-xs font-bold">Simpan</button>
+            <a href="{{ route('admin.orders.index') }}" class="px-4 py-2.5 rounded-full border border-line text-xs font-semibold">Batal</a>
         </div>
     </form>
 </div>

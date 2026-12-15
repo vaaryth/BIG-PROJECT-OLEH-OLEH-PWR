@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class UmkmPartner extends Model
 {
-    protected $table = 'umkm_partners';
+    use HasFactory;
 
     protected $fillable = [
         'business_name',

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Foto produk belum tersedia</title>
+  <desc id="desc">Ilustrasi sederhana sebagai pengganti foto produk yang belum tersedia.</desc>
+  <rect width="800" height="600" fill="#F3E7EA"/>
+  <rect x="255" y="145" width="290" height="245" rx="28" fill="#FAF6F7" stroke="#D9BBC5" stroke-width="8"/>
+  <circle cx="345" cy="225" r="25" fill="#D9BBC5"/>
+  <path d="M280 350 365 270l62 55 52-45 46 70H280Z" fill="#D9BBC5"/>
+  <text x="400" y="450" text-anchor="middle" fill="#7A1C38" font-family="Arial, sans-serif" font-size="30" font-weight="700">Foto belum tersedia</text>
+  <text x="400" y="490" text-anchor="middle" fill="#6B4E57" font-family="Arial, sans-serif" font-size="20">PurwoRasa</text>
+</svg>

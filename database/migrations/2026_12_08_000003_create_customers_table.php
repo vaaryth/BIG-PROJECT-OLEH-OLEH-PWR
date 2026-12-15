@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('full_name');
             $table->string('email')->unique();
-            $table->string('whatsapp_number', 30);
+            $table->string('whatsapp_number');
             $table->string('city');
             $table->text('shipping_address');
             $table->timestamps();

@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Order extends Model
 {
@@ -12,21 +11,19 @@ class Order extends Model
 
     protected $fillable = [
         'order_code',
-        'customer_id',
-        'product_id',
-        'quantity',
-        'total_price',
+        'order_date',
+        'user_email',
+        'customer_name',
+        'customer_phone',
+        'city',
+        'shipping_address',
+        'items_summary',
+        'shipping_method',
+        'payment_method',
+        'account_number',
+        'subtotal',
+        'shipping_cost',
+        'total_amount',
         'status',
-        'notes',
     ];
-
-    public function customer(): BelongsTo
-    {
-        return $this->belongsTo(Customer::class);
-    }
-
-    public function product(): BelongsTo
-    {
-        return $this->belongsTo(Product::class);
-    }
 }
