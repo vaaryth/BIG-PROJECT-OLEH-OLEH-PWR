@@ -9,12 +9,13 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Auth;
 
 class ShopController extends Controller
 {
     private function ensureCustomerAccess()
     {
-        if (auth()->check()) {
+        if (Auth::check()) {
             return redirect()
                 ->route('admin.products.index')
                 ->with('error', 'Akun Admin tidak bisa mengakses Katalog Pembeli.');
