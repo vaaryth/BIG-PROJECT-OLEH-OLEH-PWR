@@ -17,20 +17,11 @@
     </div>
 </section>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-2 flex flex-wrap gap-2">
-    @foreach($categories as $cat)
-        <a href="{{ route('storefront', ['category' => $cat, 'q' => $search]) }}"
-           class="px-4 py-2 rounded-full border text-xs font-semibold {{ $category === $cat ? 'bg-burgundy text-white border-burgundy' : 'bg-white text-ink border-line' }}">
-            {{ $cat }}
-        </a>
-    @endforeach
-</section>
-
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 pb-20">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
     @if($products->isEmpty())
         <div class="bg-white rounded-2xl border border-line p-12 text-center">
             <h2 class="text-lg font-bold text-ink">Produk tidak ditemukan</h2>
-            <p class="text-sm text-muted mt-2">Coba gunakan kata kunci atau kategori yang berbeda.</p>
+            <p class="text-sm text-muted mt-2">Coba gunakan kata kunci yang berbeda.</p>
             <a href="{{ route('storefront') }}" class="inline-block mt-5 px-5 py-2.5 rounded-full bg-burgundy text-white text-xs font-bold">Tampilkan Semua Produk</a>
         </div>
     @else
@@ -42,7 +33,6 @@
                                 data-product-detail
                                 data-id="{{ $product->id }}"
                                 data-name="{{ $product->name }}"
-                                data-category="{{ $product->category }}"
                                 data-umkm="{{ $product->umkm_name }}"
                                 data-origin="{{ $product->origin }}"
                                 data-price="{{ $product->price }}"
@@ -55,8 +45,7 @@
                                 <img src="{{ $product->image ?: '/images/no-image.svg' }}" alt="{{ $product->name }}" class="w-full h-full object-cover">
                             </div>
                             <div class="p-4">
-                                <p class="text-[10px] font-bold uppercase tracking-wider text-burgundy">{{ $product->category }}</p>
-                                <h2 class="font-bold text-base text-ink mt-1 hover:text-burgundy line-clamp-1">{{ $product->name }}</h2>
+                                <h2 class="font-bold text-base text-ink hover:text-burgundy line-clamp-1">{{ $product->name }}</h2>
                                 <p class="text-xs text-muted mt-1 line-clamp-1">{{ $product->umkm_name }} • {{ $product->origin }}</p>
                             </div>
                         </button>
@@ -97,7 +86,6 @@
         </div>
         <div class="md:col-span-7 flex flex-col justify-between">
             <div>
-                <p id="modal-product-category" class="text-[11px] font-bold uppercase text-burgundy"></p>
                 <h3 id="modal-product-name" class="text-2xl font-extrabold text-ink mt-1"></h3>
                 <p id="modal-product-price" class="text-2xl font-extrabold text-burgundy mt-3 tabular-nums"></p>
                 <p id="modal-product-description" class="text-xs sm:text-sm text-muted mt-3 leading-relaxed"></p>
@@ -178,7 +166,6 @@
             price: Number(element.dataset.price),
             weight: Number(element.dataset.weight),
             stock: Number(element.dataset.stock),
-            category: element.dataset.category || '',
             umkm: element.dataset.umkm || '',
             origin: element.dataset.origin || '',
             description: element.dataset.description || '',
@@ -204,7 +191,6 @@
         activeProduct = product;
         document.getElementById('modal-product-image').src = product.image;
         document.getElementById('modal-product-image').alt = product.name;
-        document.getElementById('modal-product-category').textContent = product.category;
         document.getElementById('modal-product-name').textContent = product.name;
         document.getElementById('modal-product-price').textContent = formatRupiah(product.price);
         document.getElementById('modal-product-description').textContent = product.description;

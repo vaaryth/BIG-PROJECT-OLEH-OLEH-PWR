@@ -14,7 +14,6 @@ class UmkmPartner extends Model
         'business_name',
         'owner_name',
         'origin_district',
-        'category',
         'phone',
     ];
 

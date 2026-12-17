@@ -35,13 +35,13 @@ class DatabaseSeeder extends Seeder
 
         // Mitra UMKM Purworejo
         $umkmList = [
-            ['business_name' => 'Sentra Lanting Bu Parti Kutoarjo', 'owner_name' => 'Suparti', 'origin_district' => 'Kec. Kutoarjo', 'category' => 'Camilan Gurih', 'phone' => '0812-3490-1122'],
-            ['business_name' => 'Dapur Geblek & Clorot Mbah Kromo', 'owner_name' => 'Sutrisno', 'origin_district' => 'Kec. Grabag', 'category' => 'Jajanan Tradisional', 'phone' => '0857-8812-4409'],
-            ['business_name' => 'Kue Satu & Bagelen Baledono', 'owner_name' => 'Sri Wahyuni', 'origin_district' => 'Kec. Purworejo', 'category' => 'Jajanan Tradisional', 'phone' => '0813-5521-9087'],
-            ['business_name' => 'Tani Nira Gula Semut Bruno', 'owner_name' => 'Ahmad Fauzi', 'origin_district' => 'Kec. Bruno', 'category' => 'Gula & Minuman', 'phone' => '0821-4099-3310'],
-            ['business_name' => 'Dawet Ireng Jembatan Butuh', 'owner_name' => 'Slamet Riyadi', 'origin_district' => 'Kec. Butuh', 'category' => 'Gula & Minuman', 'phone' => '0852-9100-4412'],
-            ['business_name' => 'Dapur Krasikan & Jenang Kaligesing', 'owner_name' => 'Endang Lestari', 'origin_district' => 'Kec. Kaligesing', 'category' => 'Jajanan Tradisional', 'phone' => '0819-3320-8871'],
-            ['business_name' => 'Sentra Rengginang & Emping Loano', 'owner_name' => 'Hendra Wijaya', 'origin_district' => 'Kec. Loano', 'category' => 'Camilan Gurih', 'phone' => '0878-4410-2290'],
+            ['business_name' => 'Sentra Lanting Bu Parti Kutoarjo', 'owner_name' => 'Suparti', 'origin_district' => 'Kec. Kutoarjo', 'phone' => '0812-3490-1122'],
+            ['business_name' => 'Dapur Geblek & Clorot Mbah Kromo', 'owner_name' => 'Sutrisno', 'origin_district' => 'Kec. Grabag', 'phone' => '0857-8812-4409'],
+            ['business_name' => 'Kue Satu & Bagelen Baledono', 'owner_name' => 'Sri Wahyuni', 'origin_district' => 'Kec. Purworejo', 'phone' => '0813-5521-9087'],
+            ['business_name' => 'Tani Nira Gula Semut Bruno', 'owner_name' => 'Ahmad Fauzi', 'origin_district' => 'Kec. Bruno', 'phone' => '0821-4099-3310'],
+            ['business_name' => 'Dawet Ireng Jembatan Butuh', 'owner_name' => 'Slamet Riyadi', 'origin_district' => 'Kec. Butuh', 'phone' => '0852-9100-4412'],
+            ['business_name' => 'Dapur Krasikan & Jenang Kaligesing', 'owner_name' => 'Endang Lestari', 'origin_district' => 'Kec. Kaligesing', 'phone' => '0819-3320-8871'],
+            ['business_name' => 'Sentra Rengginang & Emping Loano', 'owner_name' => 'Hendra Wijaya', 'origin_district' => 'Kec. Loano', 'phone' => '0878-4410-2290'],
         ];
 
         $createdUmkm = [];
@@ -54,7 +54,6 @@ class DatabaseSeeder extends Seeder
             [
                 'umkm_partner_id' => $createdUmkm[0]->id,
                 'name' => 'Lanting Bawang & Ketumbar Kutoarjo',
-                'category' => 'Camilan Gurih',
                 'umkm_name' => 'Sentra Lanting Bu Parti Kutoarjo',
                 'origin' => 'Kec. Kutoarjo',
                 'price' => 16500,
@@ -67,7 +66,6 @@ class DatabaseSeeder extends Seeder
             [
                 'umkm_partner_id' => $createdUmkm[1]->id,
                 'name' => 'Geblek Renteng Singkong Vakum',
-                'category' => 'Camilan Gurih',
                 'umkm_name' => 'Dapur Geblek & Clorot Mbah Kromo',
                 'origin' => 'Kec. Grabag',
                 'price' => 19000,
@@ -80,7 +78,6 @@ class DatabaseSeeder extends Seeder
             [
                 'umkm_partner_id' => $createdUmkm[1]->id,
                 'name' => 'Clorot Janur Gula Aren Asli (Isi 10)',
-                'category' => 'Jajanan Tradisional',
                 'umkm_name' => 'Dapur Geblek & Clorot Mbah Kromo',
                 'origin' => 'Kec. Grabag',
                 'price' => 24000,
@@ -93,7 +90,6 @@ class DatabaseSeeder extends Seeder
             [
                 'umkm_partner_id' => $createdUmkm[2]->id,
                 'name' => 'Kue Lompong Ketan Hitam & Kacang (Isi 10)',
-                'category' => 'Jajanan Tradisional',
                 'umkm_name' => 'Kue Satu & Bagelen Baledono',
                 'origin' => 'Kec. Purworejo',
                 'price' => 26000,
@@ -106,7 +102,6 @@ class DatabaseSeeder extends Seeder
             [
                 'umkm_partner_id' => $createdUmkm[4]->id,
                 'name' => 'Dawet Ireng Jembut Kecabut (Paket 5 Porsi)',
-                'category' => 'Gula & Minuman',
                 'umkm_name' => 'Dawet Ireng Jembatan Butuh',
                 'origin' => 'Kec. Butuh',
                 'price' => 32000,
@@ -119,7 +114,6 @@ class DatabaseSeeder extends Seeder
             [
                 'umkm_partner_id' => $createdUmkm[3]->id,
                 'name' => 'Gula Semut Kelapa Organik Bruno',
-                'category' => 'Gula & Minuman',
                 'umkm_name' => 'Tani Nira Gula Semut Bruno',
                 'origin' => 'Kec. Bruno',
                 'price' => 27500,
@@ -132,7 +126,6 @@ class DatabaseSeeder extends Seeder
             [
                 'umkm_partner_id' => $createdUmkm[2]->id,
                 'name' => 'Roti Bagelen Kering Mentega Baledono',
-                'category' => 'Jajanan Tradisional',
                 'umkm_name' => 'Kue Satu & Bagelen Baledono',
                 'origin' => 'Kec. Purworejo',
                 'price' => 22500,
@@ -145,7 +138,6 @@ class DatabaseSeeder extends Seeder
             [
                 'umkm_partner_id' => $createdUmkm[2]->id,
                 'name' => 'Kue Satu Kacang Hijau Sangrai',
-                'category' => 'Jajanan Tradisional',
                 'umkm_name' => 'Kue Satu & Bagelen Baledono',
                 'origin' => 'Kec. Purworejo',
                 'price' => 18500,
@@ -158,7 +150,6 @@ class DatabaseSeeder extends Seeder
             [
                 'umkm_partner_id' => $createdUmkm[5]->id,
                 'name' => 'Jenang Krasikan Ketan Gula Merah',
-                'category' => 'Jajanan Tradisional',
                 'umkm_name' => 'Dapur Krasikan & Jenang Kaligesing',
                 'origin' => 'Kec. Kaligesing',
                 'price' => 25000,
@@ -171,7 +162,6 @@ class DatabaseSeeder extends Seeder
             [
                 'umkm_partner_id' => $createdUmkm[6]->id,
                 'name' => 'Rengginang Ketan Terasi & Bawang Loano',
-                'category' => 'Camilan Gurih',
                 'umkm_name' => 'Sentra Rengginang & Emping Loano',
                 'origin' => 'Kec. Loano',
                 'price' => 21000,
@@ -184,7 +174,6 @@ class DatabaseSeeder extends Seeder
             [
                 'umkm_partner_id' => $createdUmkm[6]->id,
                 'name' => 'Emping Melinjo Tipis Renyah Bagelen',
-                'category' => 'Camilan Gurih',
                 'umkm_name' => 'Sentra Rengginang & Emping Loano',
                 'origin' => 'Kec. Bagelen',
                 'price' => 29000,

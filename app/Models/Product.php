@@ -13,7 +13,6 @@ class Product extends Model
     protected $fillable = [
         'umkm_partner_id',
         'name',
-        'category',
         'umkm_name',
         'origin',
         'price',

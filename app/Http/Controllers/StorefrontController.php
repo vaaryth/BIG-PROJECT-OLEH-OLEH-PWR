@@ -20,11 +20,9 @@ class StorefrontController extends Controller
             return redirect()->route('admin.products.index');
         }
 
-        $category = $request->query('category', 'Semua');
         $search = trim((string) $request->query('q', ''));
 
         $products = Product::query()
-            ->when($category && $category !== 'Semua', fn ($q) => $q->where('category', $category))
             ->when($search !== '', function ($q) use ($search) {
                 $q->where(function ($sub) use ($search) {
                     $sub->where('name', 'like', "%{$search}%")
@@ -36,9 +34,7 @@ class StorefrontController extends Controller
             ->latest('id')
             ->get();
 
-        $categories = ['Semua', 'Camilan Gurih', 'Jajanan Tradisional', 'Gula & Minuman'];
-
-        return view('storefront.index', compact('products', 'categories', 'category', 'search'));
+        return view('storefront.index', compact('products', 'search'));
     }
 
     public function cartPage(): View

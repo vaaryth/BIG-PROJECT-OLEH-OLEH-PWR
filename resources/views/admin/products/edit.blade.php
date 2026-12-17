@@ -7,9 +7,13 @@
         @csrf @method('PUT')
         <div><label class="block text-xs font-semibold mb-1">Ganti Foto Produk</label><input type="file" name="image_file" accept="image/*" class="block w-full text-xs"></div>
         <div><label class="block text-xs font-semibold mb-1">Nama Produk</label><input type="text" name="name" value="{{ $product->name }}" required class="w-full px-3.5 py-2 rounded-xl border border-line"></div>
-        <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold mb-1">Kategori</label><select name="category" class="w-full px-3.5 py-2 rounded-xl border border-line"><option {{ $product->category === 'Camilan Gurih' ? 'selected' : '' }}>Camilan Gurih</option><option {{ $product->category === 'Jajanan Tradisional' ? 'selected' : '' }}>Jajanan Tradisional</option><option {{ $product->category === 'Gula & Minuman' ? 'selected' : '' }}>Gula & Minuman</option></select></div>
-            <div><label class="block text-xs font-semibold mb-1">Mitra UMKM</label><select name="umkm_partner_id" required class="w-full px-3.5 py-2 rounded-xl border border-line">@foreach($umkmPartners as $u)<option value="{{ $u->id }}" {{ old("umkm_partner_id", $product->umkm_partner_id) == $u->id ? "selected" : "" }}>{{ $u->business_name }}</option>@endforeach</select></div>
+        <div>
+            <label class="block text-xs font-semibold mb-1">Mitra UMKM</label>
+            <select name="umkm_partner_id" required class="w-full px-3.5 py-2 rounded-xl border border-line">
+                @foreach($umkmPartners as $u)
+                    <option value="{{ $u->id }}" {{ old("umkm_partner_id", $product->umkm_partner_id) == $u->id ? "selected" : "" }}>{{ $u->business_name }}</option>
+                @endforeach
+            </select>
         </div>
         <div class="grid grid-cols-3 gap-3">
             <div><label class="block text-xs font-semibold mb-1">Harga</label><input type="number" name="price" value="{{ $product->price }}" required class="w-full px-3.5 py-2 rounded-xl border border-line"></div>

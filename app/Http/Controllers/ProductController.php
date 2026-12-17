@@ -37,7 +37,6 @@ class ProductController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string|max:150',
-            'category' => 'required|string|max:100',
             'umkm_partner_id' => 'required|exists:umkm_partners,id',
             'origin' => 'required|string|max:100',
             'price' => 'required|integer|min:1000',
@@ -57,7 +56,6 @@ class ProductController extends Controller
         Product::create([
             'umkm_partner_id' => $partner->id,
             'name' => $data['name'],
-            'category' => $data['category'],
             'umkm_name' => $partner->business_name,
             'origin' => $data['origin'],
             'price' => $data['price'],
@@ -81,7 +79,6 @@ class ProductController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string|max:150',
-            'category' => 'required|string|max:100',
             'umkm_partner_id' => 'required|exists:umkm_partners,id',
             'origin' => 'required|string|max:100',
             'price' => 'required|integer|min:1000',
@@ -104,7 +101,6 @@ class ProductController extends Controller
         $product->update([
             'umkm_partner_id' => $partner->id,
             'name' => $data['name'],
-            'category' => $data['category'],
             'umkm_name' => $partner->business_name,
             'origin' => $data['origin'],
             'price' => $data['price'],
