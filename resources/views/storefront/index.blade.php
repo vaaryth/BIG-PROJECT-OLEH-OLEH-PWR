@@ -33,7 +33,7 @@
                                 data-product-detail
                                 data-id="{{ $product->id }}"
                                 data-name="{{ $product->name }}"
-                                data-umkm="{{ $product->umkm_name }}"
+                                data-umkm="{{ $product->umkmPartner?->business_name ?? $product->umkm_name }}"
                                 data-origin="{{ $product->origin }}"
                                 data-price="{{ $product->price }}"
                                 data-weight="{{ $product->weight }}"
@@ -86,6 +86,7 @@
         </div>
         <div class="md:col-span-7 flex flex-col justify-between">
             <div>
+                <p id="modal-product-umkm" class="text-xs font-bold uppercase tracking-wide text-burgundy mb-2"></p>
                 <h3 id="modal-product-name" class="text-2xl font-extrabold text-ink mt-1"></h3>
                 <p id="modal-product-price" class="text-2xl font-extrabold text-burgundy mt-3 tabular-nums"></p>
                 <p id="modal-product-description" class="text-xs sm:text-sm text-muted mt-3 leading-relaxed"></p>
@@ -192,6 +193,7 @@
         document.getElementById('modal-product-image').src = product.image;
         document.getElementById('modal-product-image').alt = product.name;
         document.getElementById('modal-product-name').textContent = product.name;
+        document.getElementById('modal-product-umkm').textContent = product.umkm || 'UMKM belum terdaftar';
         document.getElementById('modal-product-price').textContent = formatRupiah(product.price);
         document.getElementById('modal-product-description').textContent = product.description;
         document.getElementById('modal-product-weight').textContent = product.weight + ' gr';

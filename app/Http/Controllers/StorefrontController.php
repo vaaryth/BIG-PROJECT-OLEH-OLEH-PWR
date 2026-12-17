@@ -22,7 +22,7 @@ class StorefrontController extends Controller
 
         $search = trim((string) $request->query('q', ''));
 
-        $products = Product::query()
+        $products = Product::with('umkmPartner')
             ->when($search !== '', function ($q) use ($search) {
                 $q->where(function ($sub) use ($search) {
                     $sub->where('name', 'like', "%{$search}%")
