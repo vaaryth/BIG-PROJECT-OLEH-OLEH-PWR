@@ -34,7 +34,6 @@ class UmkmPartnerController extends Controller
             'business_name' => 'required|string|max:150',
             'owner_name' => 'required|string|max:120',
             'origin_district' => 'required|string|max:100',
-            'category' => 'required|string|max:100',
             'phone' => 'required|string|max:40',
         ]);
 
@@ -54,7 +53,6 @@ class UmkmPartnerController extends Controller
             'business_name' => 'required|string|max:150',
             'owner_name' => 'required|string|max:120',
             'origin_district' => 'required|string|max:100',
-            'category' => 'required|string|max:100',
             'phone' => 'required|string|max:40',
         ]);
 

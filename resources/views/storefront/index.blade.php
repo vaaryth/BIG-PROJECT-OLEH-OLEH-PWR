@@ -11,7 +11,6 @@
             Produk camilan dan oleh-oleh autentik dari pengrajin lokal Kabupaten Purworejo
         </p>
         <form method="GET" action="{{ route('storefront') }}" class="mt-7 max-w-xl mx-auto flex items-center bg-white rounded-xl p-1.5">
-            <input type="hidden" name="category" value="{{ $category }}">
             <input type="text" name="q" value="{{ $search }}" placeholder="Cari produk oleh-oleh Purworejo..." class="w-full py-2 px-3 text-sm text-ink bg-transparent focus:outline-none">
             <button type="submit" class="px-5 py-2.5 rounded-lg bg-burgundy-dark hover:bg-burgundy text-white text-xs font-semibold shrink-0">Cari</button>
         </form>

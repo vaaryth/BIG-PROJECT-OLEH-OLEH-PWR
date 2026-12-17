@@ -8,7 +8,6 @@
         <div><label class="block text-xs font-semibold mb-1">Nama Usaha</label><input type="text" name="business_name" value="{{ $umkm->business_name }}" required class="w-full px-3.5 py-2 rounded-xl border border-line"></div>
         <div><label class="block text-xs font-semibold mb-1">Pemilik</label><input type="text" name="owner_name" value="{{ $umkm->owner_name }}" required class="w-full px-3.5 py-2 rounded-xl border border-line"></div>
         <div><label class="block text-xs font-semibold mb-1">Kecamatan</label><input type="text" name="origin_district" value="{{ $umkm->origin_district }}" required class="w-full px-3.5 py-2 rounded-xl border border-line"></div>
-        <div><label class="block text-xs font-semibold mb-1">Kategori</label><input type="text" name="category" value="{{ $umkm->category }}" required class="w-full px-3.5 py-2 rounded-xl border border-line"></div>
         <div><label class="block text-xs font-semibold mb-1">WhatsApp</label><input type="text" name="phone" value="{{ $umkm->phone }}" required class="w-full px-3.5 py-2 rounded-xl border border-line"></div>
         <div class="flex gap-2 pt-2">
             <button type="submit" class="px-5 py-2.5 rounded-full bg-burgundy text-white text-xs font-bold">Perbarui</button>
