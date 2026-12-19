@@ -29,5 +29,6 @@
     @if($errors->any())<div class="mb-5 p-3.5 rounded-xl bg-red-50 text-red-800 text-xs">@foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div>@endif
     @yield('content')
 </main>
+@stack('scripts')
 </body>
 </html>
