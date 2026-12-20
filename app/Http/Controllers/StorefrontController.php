@@ -13,6 +13,9 @@ use Illuminate\View\View;
 
 class StorefrontController extends Controller
 {
+    /**
+     * Menampilkan katalog produk etalase dengan pencarian opsional (diblokir untuk admin).
+     */
     public function index(Request $request): View|RedirectResponse
     {
         // Admin hanya mengelola data, bukan menggunakan halaman belanja.
@@ -24,6 +27,7 @@ class StorefrontController extends Controller
 
         $products = Product::with('umkmPartner')
             ->when($search !== '', function ($q) use ($search) {
+                // Cari berdasarkan nama produk, asal daerah, mitra UMKM, atau deskripsi.
                 $q->where(function ($sub) use ($search) {
                     $sub->where('name', 'like', "%{$search}%")
                         ->orWhere('origin', 'like', "%{$search}%")
@@ -37,6 +41,9 @@ class StorefrontController extends Controller
         return view('storefront.index', compact('products', 'search'));
     }
 
+    /**
+     * Menampilkan halaman keranjang belanja berbasis produk yang tersedia.
+     */
     public function cartPage(): View
     {
         $products = Product::orderBy('id')->get();
@@ -44,6 +51,9 @@ class StorefrontController extends Controller
         return view('storefront.cart', compact('products'));
     }
 
+    /**
+     * Menampilkan halaman checkout (mendukung pembelian langsung satu produk via query string).
+     */
     public function checkoutPage(Request $request): View|RedirectResponse
     {
         $directProduct = null;
@@ -58,11 +68,16 @@ class StorefrontController extends Controller
 
         $products = Product::orderBy('id')->get();
         $user = $request->user();
+
+        // Prefill data penerima dari profil pelanggan yang berasosiasi dengan email akun.
         $customerProfile = Customer::where('email', $user->email)->first();
 
         return view('storefront.checkout', compact('directProduct', 'products', 'customerProfile'));
     }
 
+    /**
+     * Memvalidasi dan memproses checkout multi-item secara atomik (lock stok, ongkir, profil, dan order).
+     */
     public function processCheckout(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -84,6 +99,7 @@ class StorefrontController extends Controller
             $totalWeight = 0;
             $summaryParts = [];
 
+            // Kunci baris produk untuk mencegah race condition saat validasi dan pengurangan stok.
             foreach ($validated['items'] as $row) {
                 $product = Product::query()->lockForUpdate()->findOrFail($row['id']);
                 $qty = (int) $row['qty'];
@@ -100,6 +116,7 @@ class StorefrontController extends Controller
                 $summaryParts[] = "{$qty}× {$product->name}";
             }
 
+            // Hitung ongkir berdasarkan tarif dasar metode kirim dan kelipatan berat per 1 kg.
             $rates = [
                 'Kurir Lokal Purworejo' => 10000,
                 'Travel Purworejo - Jogja' => 15000,
@@ -111,6 +128,7 @@ class StorefrontController extends Controller
             $shippingCost = $baseRate + ($extraKg * 8000);
             $totalAmount = $subtotal + $shippingCost;
 
+            // Sinkronkan data penerima ke tabel customers berdasarkan email akun login.
             Customer::updateOrCreate(
                 ['email' => $request->user()->email],
                 [
@@ -135,6 +153,7 @@ class StorefrontController extends Controller
                 'items_summary' => implode(', ', $summaryParts),
                 'shipping_method' => $validated['shipping_method'],
                 'payment_method' => $validated['payment_method'],
+                // Simpan nomor rekening hanya jika metode pembayaran berupa Transfer Bank.
                 'account_number' => $validated['payment_method'] === 'Transfer Bank'
                     ? ($validated['account_number'] ?? '')
                     : null,
@@ -145,6 +164,7 @@ class StorefrontController extends Controller
             ]);
         });
 
+        // Kirim ID item untuk dibersihkan di sisi klien bila checkout berasal dari keranjang (bukan direct order).
         $clearCartIds = ($validated['direct_order'] ?? false)
             ? []
             : collect($validated['items'])->pluck('id')->map(fn ($id) => (int) $id)->all();
@@ -155,6 +175,9 @@ class StorefrontController extends Controller
             ->with('clear_direct_checkout', (bool) ($validated['direct_order'] ?? false));
     }
 
+    /**
+     * Menampilkan daftar riwayat pesanan milik pengguna yang sedang login.
+     */
     public function myOrders(Request $request): View
     {
         $orders = Order::where('user_email', $request->user()->email)

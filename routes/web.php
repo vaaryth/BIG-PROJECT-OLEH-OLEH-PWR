@@ -19,10 +19,12 @@ Route::middleware(['auth', 'customer'])->group(function () {
     Route::get('/pesanan-saya', [StorefrontController::class, 'myOrders'])->name('my_orders');
 });
 
+// Redirect alias dashboard ke halaman utama pengelolaan admin (produk).
 Route::get('/dashboard', function () {
     return redirect()->route('admin.products.index');
 })->middleware(['auth', 'admin'])->name('dashboard');
 
+// Grup CRUD admin (/admin/*) khusus pengguna terautentikasi dengan peran admin.
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::resource('umkm', UmkmPartnerController::class)->except('show');
     Route::resource('products', ProductController::class)->except('show');
@@ -30,4 +32,5 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::resource('customers', CustomerController::class)->except('show');
 });
 
+// Memuat route autentikasi (login, register, reset password, logout).
 require __DIR__.'/auth.php';
