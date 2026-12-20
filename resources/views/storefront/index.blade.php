@@ -187,7 +187,7 @@
         sessionStorage.setItem('purworasa_direct_checkout', JSON.stringify(directItem));
         window.location.href = "{{ route('checkout') }}?direct_product_id=" + encodeURIComponent(product.id);
     }
-
+    // mengambil nama data produk
     function openProductModal(product) {
         activeProduct = product;
         document.getElementById('modal-product-image').src = product.image;
