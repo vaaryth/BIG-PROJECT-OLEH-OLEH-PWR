@@ -13,7 +13,13 @@
     <div class="overflow-x-auto border border-line rounded-xl">
         <table class="w-full text-left text-sm">
             <thead class="bg-sand text-xs font-semibold text-muted">
-                <tr><th class="p-3.5">Nama</th><th class="p-3.5">Email &amp; WA</th><th class="p-3.5">Kota</th><th class="p-3.5">Alamat</th><th class="p-3.5 text-right">Aksi</th></tr>
+                <tr>
+                    <th class="p-3.5">Nama</th>
+                    <th class="p-3.5">Email &amp; WA</th>
+                    <th class="p-3.5">Kota</th>
+                    <th class="p-3.5">Alamat</th>
+                    <th class="p-3.5 text-right">Aksi</th>
+                </tr>
             </thead>
             <tbody class="divide-y divide-line">
                 @foreach($items as $c)
