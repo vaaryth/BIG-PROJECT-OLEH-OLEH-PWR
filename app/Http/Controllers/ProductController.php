@@ -43,12 +43,45 @@ class ProductController extends Controller
             'stock' => 'required|integer|min:0',
             'weight' => 'required|integer|min:50',
             'shelf_life' => 'required|integer|min:1',
-            'description' => 'nullable|string',
-            'image_file' => 'nullable|image|max:2048',
+            'description' => 'required|string',
+            'image_file' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ], [
+            'name.required' => 'Nama produk wajib diisi.',
+            'name.max' => 'Nama produk maksimal 150 karakter.',
+
+            'umkm_partner_id.required' => 'Mitra UMKM wajib dipilih.',
+            'umkm_partner_id.exists' => 'Mitra UMKM tidak ditemukan.',
+
+            'origin.required' => 'Asal produk wajib diisi.',
+            'origin.max' => 'Asal produk maksimal 100 karakter.',
+
+            'price.required' => 'Harga produk wajib diisi.',
+            'price.integer' => 'Harga harus berupa angka.',
+            'price.min' => 'Harga minimal Rp1.000.',
+
+            'stock.required' => 'Stok produk wajib diisi.',
+            'stock.integer' => 'Stok harus berupa angka.',
+            'stock.min' => 'Stok tidak boleh kurang dari 0.',
+
+            'weight.required' => 'Berat produk wajib diisi.',
+            'weight.integer' => 'Berat harus berupa angka.',
+            'weight.min' => 'Berat minimal 50 gram.',
+
+            'shelf_life.required' => 'Masa simpan wajib diisi.',
+            'shelf_life.integer' => 'Masa simpan harus berupa angka.',
+            'shelf_life.min' => 'Masa simpan minimal 1 hari.',
+
+            'description.required' => 'Deskripsi produk wajib diisi.',
+
+            'image_file.required' => 'Foto produk wajib diunggah.',
+            'image_file.image' => 'File yang diunggah harus berupa gambar.',
+            'image_file.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
+            'image_file.max' => 'Ukuran foto maksimal 2 MB.',
         ]);
 
         $partner = UmkmPartner::findOrFail($data['umkm_partner_id']);
         $imagePath = '/images/no-image.svg';
+
         if ($request->hasFile('image_file')) {
             $imagePath = '/storage/' . $request->file('image_file')->store('products', 'public');
         }
@@ -85,16 +118,49 @@ class ProductController extends Controller
             'stock' => 'required|integer|min:0',
             'weight' => 'required|integer|min:50',
             'shelf_life' => 'required|integer|min:1',
-            'description' => 'nullable|string',
-            'image_file' => 'nullable|image|max:2048',
+            'description' => 'required|string',
+            'image_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ], [
+            'name.required' => 'Nama produk wajib diisi.',
+            'name.max' => 'Nama produk maksimal 150 karakter.',
+
+            'umkm_partner_id.required' => 'Mitra UMKM wajib dipilih.',
+            'umkm_partner_id.exists' => 'Mitra UMKM tidak ditemukan.',
+
+            'origin.required' => 'Asal produk wajib diisi.',
+            'origin.max' => 'Asal produk maksimal 100 karakter.',
+
+            'price.required' => 'Harga produk wajib diisi.',
+            'price.integer' => 'Harga harus berupa angka.',
+            'price.min' => 'Harga minimal Rp1.000.',
+
+            'stock.required' => 'Stok produk wajib diisi.',
+            'stock.integer' => 'Stok harus berupa angka.',
+            'stock.min' => 'Stok tidak boleh kurang dari 0.',
+
+            'weight.required' => 'Berat produk wajib diisi.',
+            'weight.integer' => 'Berat harus berupa angka.',
+            'weight.min' => 'Berat minimal 50 gram.',
+
+            'shelf_life.required' => 'Masa simpan wajib diisi.',
+            'shelf_life.integer' => 'Masa simpan harus berupa angka.',
+            'shelf_life.min' => 'Masa simpan minimal 1 hari.',
+
+            'description.required' => 'Deskripsi produk wajib diisi.',
+
+            'image_file.image' => 'File yang diunggah harus berupa gambar.',
+            'image_file.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
+            'image_file.max' => 'Ukuran foto maksimal 2 MB.',
         ]);
 
         $partner = UmkmPartner::findOrFail($data['umkm_partner_id']);
         $imagePath = $product->image;
+
         if ($request->hasFile('image_file')) {
             if ($imagePath && str_starts_with($imagePath, '/storage/')) {
                 Storage::disk('public')->delete(substr($imagePath, strlen('/storage/')));
             }
+
             $imagePath = '/storage/' . $request->file('image_file')->store('products', 'public');
         }
 
@@ -119,7 +185,9 @@ class ProductController extends Controller
         if ($product->image && str_starts_with($product->image, '/storage/')) {
             Storage::disk('public')->delete(substr($product->image, strlen('/storage/')));
         }
+
         $product->delete();
+
         return redirect()->route('admin.products.index')->with('success', 'Produk berhasil dihapus.');
     }
 }
