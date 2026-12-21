@@ -1,17 +1,15 @@
 @extends('layouts.app_store', ['showHeader' => true])
-
 @section('title', 'Keranjang Belanja — PurwoRasa')
 
 @section('content')
-{{-- Pemetaan ringan data katalog (gambar & stok) dari server untuk sinkronisasi keranjang di localStorage --}}
 @php
-    $catalogData = $products->mapWithKeys(function ($product) {
-        return [$product->id => ['image' => $product->image, 'stock' => $product->stock]];
-    });
+    $catalogData = $products->mapWithKeys(fn($product) => [
+        $product->id => ['image' => $product->image, 'stock' => $product->stock]
+    ]);
 @endphp
 
 <div id="cart-page" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-    {{-- Header halaman dan tombol kembali ke katalog --}}
+    {{-- Header --}}
     <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-line">
         <div class="flex items-center gap-4">
             <a href="{{ route('storefront') }}" class="px-5 py-3 rounded-xl border border-line bg-white hover:border-burgundy hover:bg-burgundy-soft/40 text-ink text-xs sm:text-sm font-bold flex items-center gap-2">
@@ -24,16 +22,15 @@
         </div>
     </div>
 
-    {{-- Tampilan kosong saat keranjang tidak memiliki item --}}
+    {{-- Keranjang Kosong --}}
     <div id="cart-empty" class="hidden mt-8 bg-white rounded-3xl border border-line p-14 text-center">
         <h2 class="text-xl font-bold text-ink">Keranjang Anda masih kosong</h2>
         <p class="text-sm text-muted mt-1.5">Tambahkan produk dari katalog terlebih dahulu sebelum melanjutkan ke checkout.</p>
         <a href="{{ route('storefront') }}" class="inline-block mt-6 px-7 py-3 rounded-full bg-burgundy text-white text-xs sm:text-sm font-bold">Kembali Belanja</a>
     </div>
 
-    {{-- Konten utama keranjang (dirender dinamis oleh script di bawah) --}}
+    {{-- Isi Keranjang --}}
     <div id="cart-content" class="hidden mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {{-- Daftar item keranjang & kontrol pilih semua / hapus terpilih --}}
         <div class="lg:col-span-8 bg-white rounded-3xl border border-line p-6 sm:p-8">
             <div class="pb-4 border-b border-line flex items-center justify-between text-xs sm:text-sm">
                 <label class="inline-flex items-center gap-3 font-bold cursor-pointer">
@@ -45,7 +42,7 @@
             <div id="cart-items" class="divide-y divide-line"></div>
         </div>
 
-        {{-- Panel ringkasan item terpilih dan tombol lanjut checkout --}}
+        {{-- Ringkasan Keranjang --}}
         <div class="lg:col-span-4 bg-white rounded-3xl border border-line p-7 sm:p-8 sticky top-8">
             <h2 class="text-xl font-extrabold text-ink pb-4 border-b border-line">Ringkasan Keranjang</h2>
             <div class="py-5 space-y-3 text-xs sm:text-sm tabular-nums">
@@ -64,7 +61,6 @@
 
 @push('scripts')
 <script>
-// IIFE agar state keranjang lokal tidak mencemari scope global.
 (function () {
     const CART_KEY = 'purworasa_cart_items';
     const CATALOG = @json($catalogData);
@@ -75,7 +71,7 @@
     const removeSelectedButton = document.getElementById('remove-selected-cart');
     const checkoutButton = document.getElementById('go-to-checkout');
 
-    // Memuat dan menormalisasi data keranjang dari localStorage.
+    // Membaca keranjang dari localStorage.
     function loadCart() {
         try {
             const saved = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
@@ -92,7 +88,7 @@
 
     let cart = loadCart();
 
-    // Menyimpan perubahan keranjang dan memberi tahu komponen lain (mis. badge header).
+    // Menyimpan perubahan keranjang.
     function persist() {
         localStorage.setItem(CART_KEY, JSON.stringify(cart));
         window.dispatchEvent(new Event('purworasa-cart-updated'));
@@ -102,14 +98,15 @@
         return 'Rp ' + Number(value || 0).toLocaleString('id-ID');
     }
 
-    // Escape karakter HTML untuk mencegah XSS saat merender template string.
+    // Mengamankan teks sebelum dimasukkan ke HTML.
     function escapeHtml(value) {
         return String(value ?? '').replace(/[&<>"']/g, character => ({
-            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+            '&': '&amp;', '<': '&lt;', '>': '&gt;',
+            '"': '&quot;', "'": '&#039;'
         })[character]);
     }
 
-    // Merender ulang daftar item, ringkasan berat/subtotal, serta status tombol checkout.
+    // Menampilkan isi keranjang dan menghitung ringkasan.
     function render() {
         const selectedItems = cart.filter(item => item.selected !== false);
         const selectedWeight = selectedItems.reduce((sum, item) => sum + (Number(item.weight) * item.qty), 0);
@@ -126,6 +123,7 @@
         document.getElementById('summary-selected-count').textContent = selectedItems.length + ' jenis';
         document.getElementById('summary-selected-weight').textContent = selectedWeight.toLocaleString('id-ID') + ' gram';
         document.getElementById('summary-selected-subtotal').textContent = formatRupiah(selectedSubtotal);
+
         checkoutButton.disabled = selectedItems.length === 0;
         checkoutButton.textContent = `Lanjut ke Checkout (${selectedItems.length})`;
 
@@ -158,14 +156,14 @@
         }).join('');
     }
 
-    // Toggle centang semua item sekaligus.
+    // Memilih atau membatalkan pilihan semua produk.
     selectAll.addEventListener('change', () => {
         cart.forEach(item => item.selected = selectAll.checked);
         persist();
         render();
     });
 
-    // Event delegation untuk checkbox per item.
+    // Mengatur pilihan setiap produk.
     itemsContainer.addEventListener('change', event => {
         if (event.target.matches('[data-action="toggle"]')) {
             const item = cart.find(row => row.id === Number(event.target.dataset.id));
@@ -175,7 +173,7 @@
         }
     });
 
-    // Event delegation untuk ubah jumlah (kurang/tambah dibatasi stok katalog) dan hapus item.
+    // Mengatur jumlah dan menghapus produk.
     itemsContainer.addEventListener('click', event => {
         const button = event.target.closest('button[data-action]');
         if (!button) return;
@@ -198,14 +196,14 @@
         render();
     });
 
-    // Menghapus semua item yang sedang dicentang.
+    // Menghapus produk yang dipilih.
     removeSelectedButton.addEventListener('click', () => {
         cart = cart.filter(item => item.selected === false);
         persist();
         render();
     });
 
-    // Bersihkan flag direct checkout lalu arahkan ke halaman checkout keranjang.
+    // Menuju checkout keranjang.
     checkoutButton.addEventListener('click', () => {
         if (cart.filter(item => item.selected !== false).length === 0) return;
         sessionStorage.removeItem('purworasa_direct_checkout');
