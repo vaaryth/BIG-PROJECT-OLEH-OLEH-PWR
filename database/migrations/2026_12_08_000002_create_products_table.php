@@ -10,7 +10,11 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('umkm_partner_id')->nullable()->constrained('umkm_partners')->nullOnDelete();
+            $table->foreignId('umkm_partner_id')
+                ->nullable()
+                ->constrained('umkm_partners')
+                ->nullOnDelete();
+
             $table->string('name');
             $table->string('category');
             $table->string('umkm_name');
