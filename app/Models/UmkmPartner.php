@@ -10,6 +10,7 @@ class UmkmPartner extends Model
 {
     use HasFactory;
 
+    // Menentukan kolom yang boleh di isi
     protected $fillable = [
         'business_name',
         'owner_name',

@@ -29,11 +29,12 @@
             @foreach($products as $product)
                 <article class="bg-white rounded-2xl border border-line overflow-hidden flex flex-col justify-between">
                     <div>
+                        <!-- mengambil nama dari database -->
                         <button type="button"
                                 data-product-detail
                                 data-id="{{ $product->id }}"
                                 data-name="{{ $product->name }}"
-                                data-umkm="{{ $product->umkmPartner?->business_name ?? $product->umkm_name }}"
+                                data-umkm="{{ $product->umkmPartner?->business_name ?? $product->umkm_name }}" 
                                 data-origin="{{ $product->origin }}"
                                 data-price="{{ $product->price }}"
                                 data-weight="{{ $product->weight }}"
@@ -86,7 +87,7 @@
         </div>
         <div class="md:col-span-7 flex flex-col justify-between">
             <div>
-                <p id="modal-product-umkm" class="text-xs font-bold uppercase tracking-wide text-burgundy mb-2"></p>
+                <p id="modal-product-umkm" class="text-xs font-bold uppercase tracking-wide text-burgundy mb-2"></p> <!-- Menyimpan data UMKM pada HTML -->
                 <h3 id="modal-product-name" class="text-2xl font-extrabold text-ink mt-1"></h3>
                 <p id="modal-product-price" class="text-2xl font-extrabold text-burgundy mt-3 tabular-nums"></p>
                 <p id="modal-product-description" class="text-xs sm:text-sm text-muted mt-3 leading-relaxed"></p>
@@ -165,9 +166,9 @@
             id: Number(element.dataset.id),
             name: element.dataset.name,
             price: Number(element.dataset.price),
-            weight: Number(element.dataset.weight),
+            weight: Number(element.dataset.weight), 
             stock: Number(element.dataset.stock),
-            umkm: element.dataset.umkm || '',
+            umkm: element.dataset.umkm || '', // mengambil nama UMKM dari atribut pada elemen HTML produk, kemudian menyimpannya ke dalam objek JavaScript dengan nama properti umkm.
             origin: element.dataset.origin || '',
             description: element.dataset.description || '',
             image: element.dataset.image || '/images/no-image.svg'
@@ -187,7 +188,7 @@
         sessionStorage.setItem('purworasa_direct_checkout', JSON.stringify(directItem));
         window.location.href = "{{ route('checkout') }}?direct_product_id=" + encodeURIComponent(product.id);
     }
-    // mengambil nama data produk
+    // menampilkan detail produk ketika pengguna mengeklik produk.
     function openProductModal(product) {
         activeProduct = product;
         document.getElementById('modal-product-image').src = product.image;
