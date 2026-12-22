@@ -7,14 +7,13 @@ use Illuminate\Http\Request;
 
 class UmkmPartnerController extends Controller
 {
-    // Menampilkan data umkm
+    // Menampilkan daftar umkm
     public function index(Request $request)
     {
         // Mengambil kata kunci yang diketik pengguna pada kolom pencarian
         $q = trim((string) $request->query('q', ''));
         $items = UmkmPartner::query()
             ->when($q !== '', function ($query) use ($q) {
-                // Cari berdasarkan nama bisnis, nama pemilik, asal kecamatan
                 $query->where('business_name', 'like', "%{$q}%")
                     ->orWhere('owner_name', 'like', "%{$q}%")
                     ->orWhere('origin_district', 'like', "%{$q}%");
